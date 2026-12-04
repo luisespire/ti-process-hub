@@ -17,12 +17,12 @@ import { claseRol } from '../utils/constants.js';
  * Enlaces visibles en la barra de navegación.
  */
 const enlaces = [
-  { to: '/dashboard', etiqueta: 'Dashboard' },
+  { to: '/dashboard', etiqueta: 'Dashboard', soloAdministrador: true },
   { to: '/catalogo', etiqueta: 'Catálogo de Procesos' },
 ];
 
 export default function Navbar() {
-  const { usuario, logout } = useAuth();
+  const { usuario, logout, esAdministrador } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const [menuAbierto, setMenuAbierto] = useState(false);
@@ -60,7 +60,7 @@ export default function Navbar() {
 
         {/* Navegación de escritorio */}
         <nav className="hidden items-center gap-4 md:flex">
-          {enlaces.map((enlace) => (
+          {enlaces.filter((enlace) => !enlace.soloAdministrador || esAdministrador).map((enlace) => (
             <NavLink key={enlace.to} to={enlace.to} className={claseEnlace}>
               {enlace.etiqueta}
             </NavLink>
@@ -124,7 +124,7 @@ export default function Navbar() {
       {menuAbierto && (
         <div className="border-t border-white/10 bg-fluid-gradient px-4 pb-4 pt-2 md:hidden">
           <nav className="flex flex-col gap-2">
-            {enlaces.map((enlace) => (
+            {enlaces.filter((enlace) => !enlace.soloAdministrador || esAdministrador).map((enlace) => (
               <NavLink
                 key={enlace.to}
                 to={enlace.to}

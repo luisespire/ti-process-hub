@@ -29,14 +29,6 @@ const usuariosSemilla = [
     area: 'Tecnologías de la Información',
   },
   {
-    nombre: 'Editora de Procesos',
-    email: 'editor.procesos@certus.edu.pe',
-    password: 'Certus2026*',
-    rol: 'Editor',
-    cargo: 'Analista de Procesos',
-    area: 'Tecnologías de la Información',
-  },
-  {
     nombre: 'Lector Académico',
     email: 'lector.academico@certus.edu.pe',
     password: 'Certus2026*',
@@ -324,7 +316,7 @@ const procesosSemilla = [
       'Estandariza el paso a producción de los desarrollos internos, incluyendo pruebas, aprobaciones y plan de reversa.',
     objetivo: 'Desplegar cambios sin afectar la operación de los sistemas institucionales.',
     area: 'Técnicos',
-    estado: 'Obsoleto',
+    estado: 'Por actualizar',
     criticidad: 'Media',
     version: '1.0',
     responsable: 'Coordinación de Desarrollo',

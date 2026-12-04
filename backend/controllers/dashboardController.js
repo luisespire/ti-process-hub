@@ -24,7 +24,6 @@ async function obtenerMetricas(req, res, next) {
       totalProcesos,
       vigentes,
       porActualizar,
-      obsoletos,
       totalUsuarios,
       usuariosActivos,
       totalConsultas,
@@ -39,7 +38,6 @@ async function obtenerMetricas(req, res, next) {
       Process.countDocuments(),
       Process.countDocuments({ estado: 'Vigente' }),
       Process.countDocuments({ estado: 'Por actualizar' }),
-      Process.countDocuments({ estado: 'Obsoleto' }),
       User.countDocuments(),
       User.countDocuments({ activo: true }),
       Process.aggregate([{ $group: { _id: null, total: { $sum: '$consultas' } } }]),
@@ -49,7 +47,7 @@ async function obtenerMetricas(req, res, next) {
         { $sort: { total: -1 } },
       ]),
       Process.aggregate([{ $group: { _id: '$criticidad', total: { $sum: 1 } } }, { $sort: { total: -1 } }]),
-      Process.find({ estado: { $ne: 'Obsoleto' } })
+      Process.find()
         .sort({ consultas: -1 })
         .limit(5)
         .select('codigo titulo area estado version consultas descargas'),
@@ -104,7 +102,6 @@ async function obtenerMetricas(req, res, next) {
         totalProcesos,
         documentosVigentes: vigentes,
         documentosPorActualizar: porActualizar,
-        documentosObsoletos: obsoletos,
         totalUsuarios,
         usuariosActivos,
         totalConsultas: totalConsultas[0]?.total || 0,

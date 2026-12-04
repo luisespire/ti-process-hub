@@ -15,7 +15,6 @@ const {
   listarUsuarios,
   actualizarRol,
   actualizarEstado,
-  eliminarUsuario,
   listarRoles,
 } = require('../controllers/authController');
 const { protect, authorize } = require('../middleware/authMiddleware');
@@ -83,11 +82,5 @@ router.put('/usuarios/:id/rol', protect, authorize(ROLES.ADMINISTRADOR), actuali
  */
 router.put('/usuarios/:id/estado', protect, authorize(ROLES.ADMINISTRADOR), actualizarEstado);
 
-/**
- * @route   DELETE /api/auth/usuarios/:id
- * @desc    Elimina un usuario del sistema (RF2)
- * @access  Privado - Administrador
- */
-router.delete('/usuarios/:id', protect, authorize(ROLES.ADMINISTRADOR), eliminarUsuario);
 
 module.exports = router;

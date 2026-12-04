@@ -44,7 +44,7 @@ export default function App() {
       <Route
         path="/dashboard"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute rolesPermitidos={['Administrador']}>
             <Layout>
               <DashboardView />
             </Layout>
@@ -64,8 +64,8 @@ export default function App() {
       />
 
       {/* Redirecciones por defecto */}
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
-      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/" element={<Navigate to="/catalogo" replace />} />
+      <Route path="*" element={<Navigate to="/catalogo" replace />} />
     </Routes>
   );
 }

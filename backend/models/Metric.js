@@ -11,7 +11,7 @@
 const mongoose = require('mongoose');
 
 // Tipos de evento registrados
-const ACCIONES = ['visualizacion', 'descarga', 'busqueda', 'creacion', 'actualizacion', 'eliminacion'];
+const ACCIONES = ['visualizacion', 'descarga', 'busqueda', 'creacion', 'actualizacion'];
 
 const metricSchema = new mongoose.Schema(
   {

@@ -114,7 +114,7 @@ export function AuthProvider({ children }) {
       autenticado: Boolean(token && usuario),
       rol,
       esAdministrador: rol === 'Administrador',
-      puedeEditar: rol === 'Administrador' || rol === 'Editor',
+      puedeEditar: rol === 'Administrador',
       login,
       logout,
     };

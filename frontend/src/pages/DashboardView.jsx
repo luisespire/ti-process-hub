@@ -147,27 +147,6 @@ export default function DashboardView() {
     }
   }
 
-  /**
-   * Elimina un usuario previa confirmación (RF2).
-   */
-  async function eliminarUsuario(usuarioObjetivo) {
-    const confirmado = window.confirm(
-      `¿Confirma la eliminación del usuario ${usuarioObjetivo.email}? Esta acción no se puede deshacer.`
-    );
-    if (!confirmado) return;
-
-    setError('');
-    setMensaje('');
-
-    try {
-      const { data } = await api.delete(`/auth/usuarios/${usuarioObjetivo._id}`);
-      setMensaje(data.message);
-      cargarUsuarios();
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
   const resumen = metricas?.resumen;
   const totalProcesos = resumen?.totalProcesos || 0;
 
@@ -462,14 +441,6 @@ export default function DashboardView() {
                               className="btn-fluid-outline dark:border-white/20 dark:text-white !px-3 !py-1 !text-[9px]"
                             >
                               {usuarioItem.activo ? 'Suspender' : 'Activar'}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => eliminarUsuario(usuarioItem)}
-                              disabled={usuarioItem._id === usuario?._id}
-                              className="btn-danger !rounded-full !px-3 !py-1 !text-[9px] !font-black !uppercase"
-                            >
-                              Eliminar
                             </button>
                           </div>
                         </td>

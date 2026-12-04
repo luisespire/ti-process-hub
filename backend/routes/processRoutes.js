@@ -15,7 +15,6 @@ const {
   obtenerProceso,
   crearProceso,
   actualizarProceso,
-  eliminarProceso,
   obtenerFichaTecnica,
 } = require('../controllers/processController');
 const { protect, authorize } = require('../middleware/authMiddleware');
@@ -57,22 +56,15 @@ router.get('/:id/ficha', obtenerFichaTecnica);
 /**
  * @route   POST /api/processes
  * @desc    Registra un nuevo proceso (RF3)
- * @access  Privado - Administrador y Editor
+ * @access  Privado - Administrador
  */
-router.post('/', authorize(ROLES.ADMINISTRADOR, ROLES.EDITOR), crearProceso);
+router.post('/', authorize(ROLES.ADMINISTRADOR), crearProceso);
 
 /**
  * @route   PUT /api/processes/:id
  * @desc    Actualiza un proceso existente (RF3)
- * @access  Privado - Administrador y Editor
- */
-router.put('/:id', authorize(ROLES.ADMINISTRADOR, ROLES.EDITOR), actualizarProceso);
-
-/**
- * @route   DELETE /api/processes/:id
- * @desc    Elimina un proceso (RF3)
  * @access  Privado - Administrador
  */
-router.delete('/:id', authorize(ROLES.ADMINISTRADOR), eliminarProceso);
+router.put('/:id', authorize(ROLES.ADMINISTRADOR), actualizarProceso);
 
 module.exports = router;

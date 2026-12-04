@@ -288,26 +288,6 @@ export default function CatalogView() {
     }
   }
 
-  /* -------------------------------------------------------------------------
-   *  RF3: eliminación de un proceso (solo Administrador)
-   * ----------------------------------------------------------------------- */
-  async function eliminarProceso(proceso) {
-    const confirmado = window.confirm(
-      `¿Confirma la eliminación del proceso ${proceso.codigo} - ${proceso.titulo}?`
-    );
-    if (!confirmado) return;
-
-    try {
-      await api.delete(`/processes/${proceso._id}`);
-      notificar(`Proceso ${proceso.codigo} eliminado correctamente.`);
-      cerrarFicha();
-      cargarProcesos();
-      cargarCatalogos();
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-10">
       {/* Encabezado */}
@@ -390,9 +370,7 @@ export default function CatalogView() {
                 proceso={proceso}
                 onVer={abrirFicha}
                 onEditar={(item) => setModalFormulario({ abierto: true, proceso: item })}
-                onEliminar={eliminarProceso}
                 puedeEditar={puedeEditar}
-                esAdministrador={esAdministrador}
               />
             ))}
           </div>

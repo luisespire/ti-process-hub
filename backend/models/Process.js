@@ -14,8 +14,8 @@ const mongoose = require('mongoose');
 // Áreas institucionales (RF3)
 const AREAS = ['Administrativos', 'Técnicos', 'Seguridad'];
 
-// Estados del documento (RF6: vigentes / por actualizar / obsoletos)
-const ESTADOS = ['Vigente', 'Por actualizar', 'Obsoleto'];
+// Estados del documento (RF6: vigentes / por actualizar)
+const ESTADOS = ['Vigente', 'Por actualizar'];
 
 // Criticidad del proceso (útil para priorizar revisiones)
 const CRITICIDADES = ['Alta', 'Media', 'Baja'];
@@ -92,7 +92,7 @@ const processSchema = new mongoose.Schema(
       type: String,
       enum: {
         values: ESTADOS,
-        message: 'El estado {VALUE} no es válido. Use: Vigente, Por actualizar u Obsoleto',
+        message: 'El estado {VALUE} no es válido. Use: Vigente o Por actualizar',
       },
       default: 'Vigente',
     },

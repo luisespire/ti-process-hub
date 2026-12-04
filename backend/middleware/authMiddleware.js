@@ -56,7 +56,7 @@ async function protect(req, res, next) {
 
 /**
  * Restringe el acceso según los roles permitidos.
- * Uso: router.post('/', protect, authorize('Administrador', 'Editor'), controlador)
+ * Uso: router.post('/', protect, authorize('Administrador'), controlador)
  * @param  {...string} rolesPermitidos Roles habilitados para la ruta.
  */
 function authorize(...rolesPermitidos) {

@@ -11,13 +11,13 @@
 export const AREAS = ['Administrativos', 'Técnicos', 'Seguridad'];
 
 // Estados del documento (RF6)
-export const ESTADOS = ['Vigente', 'Por actualizar', 'Obsoleto'];
+export const ESTADOS = ['Vigente', 'Por actualizar'];
 
 // Criticidad del proceso
 export const CRITICIDADES = ['Alta', 'Media', 'Baja'];
 
 // Roles del sistema (RF2)
-export const ROLES = ['Administrador', 'Editor', 'Lector'];
+export const ROLES = ['Administrador', 'Lector'];
 
 // Dominio institucional autorizado (RF1)
 export const DOMINIO_INSTITUCIONAL = 'certus.edu.pe';
@@ -33,8 +33,6 @@ export function claseEstado(estado) {
       return 'badge-vigente';
     case 'Por actualizar':
       return 'badge-porActualizar';
-    case 'Obsoleto':
-      return 'badge-obsoleto';
     default:
       return 'badge-neutral';
   }
@@ -49,8 +47,6 @@ export function claseRol(rol) {
   switch (rol) {
     case 'Administrador':
       return 'badge bg-certus-800 text-white';
-    case 'Editor':
-      return 'badge bg-certus-100 text-certus-800';
     default:
       return 'badge-neutral';
   }

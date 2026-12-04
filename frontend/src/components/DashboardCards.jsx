@@ -17,7 +17,7 @@ function construirTarjetas(resumen) {
       clave: 'total',
       etiqueta: 'Total de procesos',
       valor: resumen?.totalProcesos ?? 0,
-      detalle: `${resumen?.documentosObsoletos ?? 0} obsoleto(s)`,
+      detalle: `${resumen?.documentosPorActualizar ?? 0} por actualizar`,
       color: 'bg-certus-800',
     },
     {

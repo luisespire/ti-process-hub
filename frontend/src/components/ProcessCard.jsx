@@ -14,17 +14,13 @@ import { claseEstado, formatearFecha } from '../utils/constants.js';
  * @param {object} props.proceso Documento del proceso.
  * @param {(proceso: object) => void} props.onVer Abre la ficha técnica (RF5).
  * @param {(proceso: object) => void} [props.onEditar] Abre el formulario de edición.
- * @param {(proceso: object) => void} [props.onEliminar] Elimina el proceso.
- * @param {boolean} [props.puedeEditar] Indica si el usuario puede editar (Administrador/Editor).
- * @param {boolean} [props.esAdministrador] Indica si el usuario puede eliminar.
+ * @param {boolean} [props.puedeEditar] Indica si el usuario puede editar (Administrador).
  */
 export default function ProcessCard({
   proceso,
   onVer,
   onEditar,
-  onEliminar,
   puedeEditar = false,
-  esAdministrador = false,
 }) {
   return (
     <article className="card group flex h-full animate-fade-in flex-col overflow-hidden !rounded-2xl p-6 transition-all hover:-translate-y-1 hover:shadow-2xl dark:bg-[#0f0c29] dark:border-white/10">
@@ -94,18 +90,6 @@ export default function ProcessCard({
           </button>
         )}
 
-        {esAdministrador && (
-          <button 
-            type="button" 
-            onClick={() => onEliminar(proceso)} 
-            className="rounded-full bg-red-50 dark:bg-red-500/10 p-2 text-red-500 hover:bg-red-500 hover:text-white transition-all"
-            title="Eliminar proceso"
-          >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-            </svg>
-          </button>
-        )}
       </div>
     </article>
   );

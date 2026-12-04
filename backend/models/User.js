@@ -3,7 +3,7 @@
  *  Modelo: User (Usuarios del sistema)
  * ----------------------------------------------------------------------------
  *  RF1: Solo se admiten correos con el dominio institucional @certus.edu.pe
- *  RF2: Control de acceso basado en roles (Administrador, Editor, Lector)
+ *  RF2: Control de acceso basado en roles (Administrador, Lector)
  * ============================================================================
  */
 
@@ -13,7 +13,6 @@ const bcrypt = require('bcryptjs');
 // Roles disponibles en el sistema (RF2)
 const ROLES = {
   ADMINISTRADOR: 'Administrador',
-  EDITOR: 'Editor',
   LECTOR: 'Lector',
 };
 
