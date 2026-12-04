@@ -1,0 +1,173 @@
+/* ============================================================================
+ *  TI-PROCESS HUB - Hoja de estilos global (Tailwind CSS)
+ * ----------------------------------------------------------------------------
+ *  Define la paleta institucional (#1E3A8A) y clases reutilizables
+ *  (botones, tarjetas, inputs, badges) para mantener la interfaz consistente.
+ * ========================================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+ *  Estilos base
+ * ------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-100 font-sans text-slate-800 antialiased dark:bg-[#0a0817] dark:text-slate-200;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold text-certus-900 dark:text-white;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ *  Componentes reutilizables
+ * ------------------------------------------------------------------------- */
+@layer components {
+  /* ------------------------------ Botones ------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold
+      transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed
+      disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-certus-800 text-white hover:bg-certus-700 focus:ring-certus-600;
+  }
+
+  .btn-secondary {
+    @apply btn bg-certus-100 text-certus-900 hover:bg-certus-200 focus:ring-certus-400
+      dark:bg-white/10 dark:text-white dark:hover:bg-white/20;
+  }
+
+  .btn-outline {
+    @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus:ring-certus-400
+      dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:bg-white/10;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  /* ----------------------------- Formularios ---------------------------- */
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800
+      placeholder:text-slate-400 focus:border-certus-600 focus:outline-none focus:ring-2
+      focus:ring-certus-200 disabled:bg-slate-100
+      dark:border-white/15 dark:bg-[#1a1640] dark:text-white dark:placeholder:text-slate-500
+      dark:focus:border-design-accent dark:focus:ring-design-accent/20 dark:disabled:bg-white/5;
+  }
+
+  /* ------------------------------ Tarjetas ------------------------------ */
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-card
+      dark:border-white/10 dark:bg-[#0f0c29];
+  }
+
+  .card-header {
+    @apply flex items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-white/10;
+  }
+
+  .card-body {
+    @apply px-5 py-4;
+  }
+
+  /* -------------------------------- Badges ------------------------------ */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  .badge-vigente {
+    @apply badge bg-emerald-100 text-emerald-700;
+  }
+
+  .badge-porActualizar {
+    @apply badge bg-amber-100 text-amber-700;
+  }
+
+  .badge-obsoleto {
+    @apply badge bg-red-100 text-red-700;
+  }
+
+  .badge-area {
+    @apply badge bg-certus-100 text-certus-800;
+  }
+
+  .badge-neutral {
+    @apply badge bg-slate-100 text-slate-600;
+  }
+
+  /* -------------------------------- Tablas ------------------------------ */
+  .table-th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400;
+  }
+
+  .table-td {
+    @apply px-4 py-3 text-sm text-slate-700 dark:text-slate-300;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ *  Utilidades personalizadas
+ * ------------------------------------------------------------------------- */
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300;
+  }
+
+  /* Oculta la barra de desplazamiento del modal manteniendo el scroll */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ---------------------------------------------------------------------------
+   *  Estilos para el Nuevo Diseño Fluido (Basado en imagen)
+   * ------------------------------------------------------------------------- */
+  .bg-fluid-gradient {
+    background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+  }
+
+  .blob-shape {
+    position: absolute;
+    fill: url(#blob-gradient);
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+    z-index: 5;
+  }
+
+  .text-impact {
+    @apply font-black tracking-tighter uppercase;
+  }
+
+  .btn-fluid {
+    @apply inline-flex items-center justify-center rounded-full px-8 py-3 text-sm font-bold uppercase tracking-wider
+      text-white transition-all transform hover:-translate-y-0.5 hover:shadow-lg focus:outline-none;
+    background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+  }
+
+  .btn-fluid-outline {
+    @apply inline-flex items-center justify-center rounded-full border-2 border-design-accentDark px-8 py-3 text-sm 
+      font-bold uppercase tracking-wider text-design-accentDark transition-all hover:bg-design-accentDark hover:text-white;
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "ti-process-hub-backend",
+  "version": "1.0.0",
+  "description": "API REST del sistema TI-Process Hub - Escuela de Educación Superior CERTUS",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node seed.js"
+  },
+  "keywords": [
+    "mern",
+    "express",
+    "mongodb",
+    "certus",
+    "ti-process-hub"
+  ],
+  "author": "Escuela de Educación Superior CERTUS",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.6.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
