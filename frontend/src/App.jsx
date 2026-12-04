@@ -12,6 +12,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import UsuariosView from './pages/UsuariosView.jsx';
 import Login from './pages/Login.jsx';
 import DashboardView from './pages/DashboardView.jsx';
 import CatalogView from './pages/CatalogView.jsx';
@@ -47,6 +48,17 @@ export default function App() {
           <ProtectedRoute rolesPermitidos={['Administrador']}>
             <Layout>
               <DashboardView />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/usuarios"
+        element={
+          <ProtectedRoute rolesPermitidos={['Administrador']}>
+            <Layout>
+              <UsuariosView />
             </Layout>
           </ProtectedRoute>
         }

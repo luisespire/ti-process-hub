@@ -18,6 +18,7 @@ import { claseRol } from '../utils/constants.js';
  */
 const enlaces = [
   { to: '/dashboard', etiqueta: 'Dashboard', soloAdministrador: true },
+  { to: '/usuarios', etiqueta: 'Usuarios', soloAdministrador: true },
   { to: '/catalogo', etiqueta: 'Catálogo de Procesos' },
 ];
 

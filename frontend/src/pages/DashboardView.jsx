@@ -3,7 +3,7 @@
  *  Página: DashboardView (RF6 y RF2)
  * ----------------------------------------------------------------------------
  *  Panel analítico con métricas en tiempo real del repositorio de procesos y
- *  módulo de gestión de usuarios/roles para el rol Administrador.
+ *  Los usuarios y roles se gestionan en la pantalla de Usuarios.
  * ============================================================================
  */
 
@@ -12,7 +12,8 @@ import api from '../services/api';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
 import DashboardCards from '../components/DashboardCards.jsx';
-import { ROLES, claseRol, claseEstado, formatearFecha } from '../utils/constants.js';
+import { claseEstado, formatearFecha } from '../utils/constants.js';
+import { generarPdfReporte } from '../utils/reporte.js';
 
 /**
  * Barra horizontal simple para representar distribuciones en porcentaje.
@@ -36,23 +37,13 @@ function BarraProgreso({ etiqueta, valor, total, color = 'bg-design-accentDark' 
 }
 
 export default function DashboardView() {
-  const { usuario, esAdministrador } = useAuth();
+  const { usuario } = useAuth();
   const { isDark } = useTheme();
 
   const [metricas, setMetricas] = useState(null);
   const [cargandoMetricas, setCargandoMetricas] = useState(true);
-  const [usuarios, setUsuarios] = useState([]);
-  const [cargandoUsuarios, setCargandoUsuarios] = useState(false);
   const [error, setError] = useState('');
   const [mensaje, setMensaje] = useState('');
-  const [formularioUsuario, setFormularioUsuario] = useState({
-    nombre: '',
-    email: '',
-    password: '',
-    rol: 'Lector',
-    cargo: '',
-  });
-  const [creandoUsuario, setCreandoUsuario] = useState(false);
 
   /* -------------------------------------------------------------------------
    *  Carga de métricas del dashboard (RF6)
@@ -70,78 +61,20 @@ export default function DashboardView() {
     }
   }, []);
 
-  /* -------------------------------------------------------------------------
-   *  Carga del listado de usuarios (solo Administrador - RF2)
-   * ----------------------------------------------------------------------- */
-  const cargarUsuarios = useCallback(async () => {
-    if (!esAdministrador) return;
-
-    try {
-      setCargandoUsuarios(true);
-      const { data } = await api.get('/auth/usuarios');
-      setUsuarios(data.usuarios);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setCargandoUsuarios(false);
-    }
-  }, [esAdministrador]);
-
   useEffect(() => {
     cargarMetricas();
-    cargarUsuarios();
-  }, [cargarMetricas, cargarUsuarios]);
+  }, [cargarMetricas]);
 
   /**
-   * Registra un nuevo usuario institucional (RF1 + RF2).
+   * CU-19: genera el reporte de vigencia y frecuencia de consultas.
    */
-  async function crearUsuario(evento) {
-    evento.preventDefault();
+  async function generarReporte() {
     setError('');
     setMensaje('');
-
     try {
-      setCreandoUsuario(true);
-      await api.post('/auth/register', formularioUsuario);
-      setMensaje('Usuario registrado correctamente.');
-      setFormularioUsuario({ nombre: '', email: '', password: '', rol: 'Lector', cargo: '' });
-      cargarUsuarios();
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setCreandoUsuario(false);
-    }
-  }
-
-  /**
-   * Cambia el rol de un usuario (RF2).
-   */
-  async function cambiarRol(idUsuario, rol) {
-    setError('');
-    setMensaje('');
-
-    try {
-      const { data } = await api.put(`/auth/usuarios/${idUsuario}/rol`, { rol });
-      setMensaje(data.message);
-      cargarUsuarios();
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
-  /**
-   * Activa o desactiva el acceso de un usuario (RF2).
-   */
-  async function alternarEstado(usuarioObjetivo) {
-    setError('');
-    setMensaje('');
-
-    try {
-      const { data } = await api.put(`/auth/usuarios/${usuarioObjetivo._id}/estado`, {
-        activo: !usuarioObjetivo.activo,
-      });
-      setMensaje(data.message);
-      cargarUsuarios();
+      const { data } = await api.get('/reportes/vigencia-consultas');
+      generarPdfReporte(data.reporte);
+      setMensaje('Reporte generado correctamente.');
     } catch (err) {
       setError(err.message);
     }
@@ -160,6 +93,14 @@ export default function DashboardView() {
             Bienvenido(a), <strong className="text-design-accentDark dark:text-design-accent uppercase tracking-wider">{usuario?.nombre}</strong>.
           </p>
         </div>
+
+        <button
+          type="button"
+          onClick={generarReporte}
+          className="btn-fluid self-start px-6 py-2 text-xs"
+        >
+          Generar reporte
+        </button>
 
         <button 
           type="button" 
@@ -378,184 +319,6 @@ export default function DashboardView() {
           </ul>
         </div>
       </section>
-
-      {/* Gestión de usuarios y roles (solo Administrador - RF2) */}
-      {esAdministrador && (
-        <section className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {/* Listado de usuarios */}
-          <div className="card overflow-hidden lg:col-span-2 dark:bg-[#0f0c29] dark:border-white/10 transition-colors duration-500">
-            <div className="card-header bg-design-dark dark:bg-[#1a1640] text-white">
-              <h2 className="text-impact text-lg !text-white">Control de Accesos</h2>
-              <span className="text-[10px] font-black uppercase tracking-widest text-design-accent">{usuarios.length} ACTIVOS</span>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-slate-100 dark:divide-white/10">
-                <thead className="bg-slate-50 dark:bg-white/5">
-                  <tr>
-                    <th className="table-th text-design-medium dark:text-slate-400">Usuario</th>
-                    <th className="table-th text-design-medium dark:text-slate-400">Privilegios</th>
-                    <th className="table-th text-design-medium dark:text-slate-400">Estado</th>
-                    <th className="table-th text-right text-design-medium dark:text-slate-400">Acciones</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-white/10 bg-white dark:bg-transparent transition-colors duration-500">
-                  {cargandoUsuarios ? (
-                    <tr>
-                      <td className="table-td text-slate-400" colSpan={4}>
-                        Cargando usuarios…
-                      </td>
-                    </tr>
-                  ) : (
-                    usuarios.map((usuarioItem) => (
-                      <tr key={usuarioItem._id} className="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
-                        <td className="table-td">
-                          <p className="font-black text-design-dark dark:text-white uppercase tracking-tighter">{usuarioItem.nombre}</p>
-                          <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{usuarioItem.email}</p>
-                        </td>
-                        <td className="table-td">
-                          <select
-                            value={usuarioItem.rol}
-                            onChange={(evento) => cambiarRol(usuarioItem._id, evento.target.value)}
-                            disabled={usuarioItem._id === usuario?._id}
-                            className="input !rounded-full py-1 text-[10px] font-black uppercase tracking-wider dark:bg-[#1a1640] dark:border-white/10 dark:text-white"
-                          >
-                            {ROLES.map((rol) => (
-                              <option key={rol} value={rol}>
-                                {rol}
-                              </option>
-                            ))}
-                          </select>
-                        </td>
-                        <td className="table-td">
-                          <span className={`${usuarioItem.activo ? 'badge-vigente' : 'badge-obsoleto'} !rounded-full !px-3 !py-1 !text-[9px] !font-black !uppercase`}>
-                            {usuarioItem.activo ? 'Vigente' : 'Suspendido'}
-                          </span>
-                        </td>
-                        <td className="table-td">
-                          <div className="flex justify-end gap-2">
-                            <button
-                              type="button"
-                              onClick={() => alternarEstado(usuarioItem)}
-                              disabled={usuarioItem._id === usuario?._id}
-                              className="btn-fluid-outline dark:border-white/20 dark:text-white !px-3 !py-1 !text-[9px]"
-                            >
-                              {usuarioItem.activo ? 'Suspender' : 'Activar'}
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Alta de usuarios */}
-          <div className="card overflow-hidden dark:bg-[#0f0c29] dark:border-white/10 transition-colors duration-500">
-            <div className="card-header bg-design-accentDark dark:bg-design-accent text-white">
-              <h2 className="text-impact text-lg !text-white">Nuevo Colaborador</h2>
-            </div>
-
-            <form onSubmit={crearUsuario} className="card-body space-y-4">
-              <div>
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500" htmlFor="nuevo-nombre">
-                  Nombre completo
-                </label>
-                <input
-                  id="nuevo-nombre"
-                  className="input !rounded-xl mt-1 dark:bg-[#1a1640] dark:border-white/10 dark:text-white"
-                  placeholder="Ej: Juan Pérez"
-                  value={formularioUsuario.nombre}
-                  onChange={(evento) =>
-                    setFormularioUsuario({ ...formularioUsuario, nombre: evento.target.value })
-                  }
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500" htmlFor="nuevo-email">
-                  E-mail institucional
-                </label>
-                <input
-                  id="nuevo-email"
-                  type="email"
-                  className="input !rounded-xl mt-1 dark:bg-[#1a1640] dark:border-white/10 dark:text-white"
-                  placeholder="usuario@certus.edu.pe"
-                  value={formularioUsuario.email}
-                  onChange={(evento) =>
-                    setFormularioUsuario({ ...formularioUsuario, email: evento.target.value })
-                  }
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500" htmlFor="nuevo-password">
-                  Password temporal
-                </label>
-                <input
-                  id="nuevo-password"
-                  type="password"
-                  className="input !rounded-xl mt-1 dark:bg-[#1a1640] dark:border-white/10 dark:text-white"
-                  minLength={6}
-                  value={formularioUsuario.password}
-                  onChange={(evento) =>
-                    setFormularioUsuario({ ...formularioUsuario, password: evento.target.value })
-                  }
-                  required
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500" htmlFor="nuevo-rol">
-                    Rol
-                  </label>
-                  <select
-                    id="nuevo-rol"
-                    className="input !rounded-xl mt-1 dark:bg-[#1a1640] dark:border-white/10 dark:text-white"
-                    value={formularioUsuario.rol}
-                    onChange={(evento) =>
-                      setFormularioUsuario({ ...formularioUsuario, rol: evento.target.value })
-                    }
-                  >
-                    {ROLES.map((rol) => (
-                      <option key={rol} value={rol}>
-                        {rol}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500" htmlFor="nuevo-cargo">
-                    Cargo
-                  </label>
-                  <input
-                    id="nuevo-cargo"
-                    className="input !rounded-xl mt-1 dark:bg-[#1a1640] dark:border-white/10 dark:text-white"
-                    placeholder="Analista..."
-                    value={formularioUsuario.cargo}
-                    onChange={(evento) =>
-                      setFormularioUsuario({ ...formularioUsuario, cargo: evento.target.value })
-                    }
-                  />
-                </div>
-              </div>
-
-              <button type="submit" disabled={creandoUsuario} className="btn-fluid w-full mt-2">
-                {creandoUsuario ? 'PROCESANDO…' : 'REGISTRAR AHORA'}
-              </button>
-
-              <p className="text-[9px] font-bold text-center text-slate-400 dark:text-slate-500 uppercase tracking-tighter">
-                Acceso restringido a dominios @certus.edu.pe
-              </p>
-            </form>
-          </div>
-        </section>
-      )}
 
       {/* Resumen de actividad del usuario actual */}
       <section className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-slate-50 dark:bg-[#0f0c29] px-6 py-5 border border-slate-100 dark:border-white/10 transition-colors duration-500">
